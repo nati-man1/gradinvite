@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Graduation Ceremony</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts (Amharic support) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient-layer"></div>
+  <main class="container">
+    <header class="hero">
+      <h1>Graduation Ceremony</h1>
+      <p>A Celebration of Achievement & New Beginnings</p>
+      <div class="gold-divider"></div>
+    </header>
+
+    <!-- Boxed info panel using the container (kept identical to index.html) -->
+    <section class="info-panel" aria-label="Event information">
+      <div class="info-item">
+        <div class="info-title">Date</div>
+        <div class="info-value">February 14, 2026<br>የካቲት 7, 2018 ዓ.ም</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-title">Time</div>
+        <div class="info-value">2:00 PM (International)<br>8:00 የአካባቢ ሰዓት</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-title">Venue</div>
+        <div class="info-value">Garment Terrace<br>ጋርመንት ቴራስ</div>
+        <div class="venue-actions"><a class="location-btn" href="https://maps.app.goo.gl/9mAUUYnarUje34ve9" target="_blank">View Location</a></div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-title">Dress Code</div>
+        <div class="info-value">Elegant · Formal</div>
+      </div>
+    </section>
+
+    <section class="countdown" id="countdown"></section>
+
+    <p class="note">
+      Kindly arrive on time to ensure the ceremony proceeds smoothly and respectfully.
+      <br><br>
+      This night marks the end of one chapter — and the confidence to begin the next.
+    </p>
+
+    <div class="actions">
+      <a href="https://maps.app.goo.gl/9mAUUYnarUje34ve9" target="_blank" class="btn btn-primary">Open Location</a>
+      <a href="#" class="btn btn-outline">Save the Date</a>
+    </div>
+
+    <footer>
+      With gratitude to everyone who made the journey possible.
+    </footer>
+  </main>
+
+  <!-- Countdown Script -->
+  <script>
+    const countdownEl = document.getElementById("countdown");
+    const eventDate = new Date("February 14, 2026 14:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        countdownEl.innerHTML = "<strong>The celebration has begun 🎓</strong>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      countdownEl.innerHTML = `
+        <div class="time-box"><span>${days}</span><label>DAYS</label></div>
+        <div class="time-box"><span>${hours}</span><label>HOURS</label></div>
+        <div class="time-box"><span>${minutes}</span><label>MIN</label></div>
+        <div class="time-box"><span>${seconds}</span><label>SEC</label></div>
+      `;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+:root{
+  --bg:#070707;
+  --gold:#d4af37;
+  --gold-soft:rgba(212,175,55,0.22);
+  --text:#f3f3f3;
+  --muted:#bdbdbd;
+  --card:rgba(255,255,255,0.03);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* Use Noto Sans Ethiopic first for Amharic text, fall back to Inter */
+body{
+  font-family: 'Noto Sans Ethiopic', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 10% 5%, rgba(212,175,55,0.06), transparent 6%),
+              radial-gradient(900px 400px at 95% 95%, rgba(212,175,55,0.03), transparent 8%),
+              #070707;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  /* Align to start to avoid vertical-centering cutoffs in Chrome */
+  align-items:flex-start;
+  justify-content:center;
+  padding:28px 20px;
+  /* Respect safe-area (notch) and give breathing room on top/bottom */
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+}
+
+/* Subtle grain / ambient layer */
+.ambient-layer{position:fixed;inset:0;pointer-events:none;opacity:0.08;background-image:radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px);background-size:48px 48px}
+
+/* Main card */
+.container{
+  width:100%;max-width:980px;padding:56px;border-radius:28px;position:relative;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px) saturate(1.05);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.7);
+  /* Allow scrolling inside the card if viewport is small to avoid being cut off */
+  max-height: calc(100vh - (env(safe-area-inset-top, 28px) + env(safe-area-inset-bottom, 28px) + 56px));
+  overflow:auto;
+  margin: 12px auto;
+}
+
+/* Gold halo */
+.container::after{
+  content:"";position:absolute;inset:-6px;border-radius:32px;pointer-events:none;
+  background:radial-gradient(600px 200px at 20% 0%, rgba(212,175,55,0.18), transparent 28%);
+  mix-blend-mode: screen;opacity:0.9;
+}
+
+/* Large decorative watermarks */
+.container::before{
+  content:"🎓";position:absolute;right:-40px;bottom:-70px;font-size:320px;opacity:0.03;transform:rotate(-12deg);filter:blur(0.6px);
+}
+
+.watermark.laurel{position:absolute;left:-30px;top:-30px;font-size:260px;opacity:0.03;transform:rotate(10deg);pointer-events:none}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:40px}
+.hero h1{font-family:'Playfair Display', 'Noto Sans Ethiopic', serif;font-size:clamp(2.6rem,6vw,3.8rem);letter-spacing:0.3px;margin-bottom:6px}
+.hero p{color:var(--muted);font-size:1.05rem}
+
+/* Gold divider */
+.gold-divider{width:120px;height:4px;margin:28px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:4px;box-shadow:0 2px 12px rgba(212,175,55,0.06);animation:shimmer 2.8s infinite}
+@keyframes shimmer{0%{opacity:0.45}50%{opacity:1}100%{opacity:0.45}}
+
+/* Info panel (boxed layout) */
+.info-panel{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:18px;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  align-items:stretch;
+  margin-bottom:36px;
+}
+.info-box, .info-item{
+  flex:unset;
+  background:var(--card);
+  padding:18px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  min-height:86px;
+}
+.info-box + .info-box, .info-item + .info-item{border-left:none}
+.info-box h4, .info-title{font-size:0.85rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin:0}
+.info-box p, .info-value{font-size:1.14rem;color:var(--text);margin:0;font-weight:600}
+
+/* Location button — bolder, more noticeable */
+.location-btn{display:inline-block;padding:12px 22px;border-radius:30px;background:linear-gradient(180deg,var(--gold),#b88d2a);color:#000;text-decoration:none;font-weight:800;font-size:1rem;letter-spacing:0.06em;border:1px solid rgba(0,0,0,0.08);box-shadow:0 14px 40px rgba(212,175,55,0.18), 0 2px 0 rgba(0,0,0,0.2);transition:transform .15s ease,box-shadow .15s ease}
+.location-btn:hover{transform:translateY(-4px);box-shadow:0 26px 68px rgba(212,175,55,0.24), 0 4px 0 rgba(0,0,0,0.22)}
+.location-btn:focus{outline:3px solid rgba(212,175,55,0.18);outline-offset:4px}
+
+/* keep previous small spacing rule for compatibility */
+.info-box .location-btn{margin-top:10px}
+
+/* Countdown */
+.countdown{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:36px}
+.time-box{min-width:100px;padding:18px 16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(212,175,55,0.08);text-align:center;backdrop-filter:blur(6px)}
+.time-box span{display:block;font-size:1.8rem;font-weight:800;color:var(--gold)}
+.time-box label{display:block;font-size:0.78rem;letter-spacing:0.12em;color:var(--muted);margin-top:6px}
+
+/* Note & actions */
+.note{text-align:center;font-size:1.03rem;line-height:1.75;color:var(--muted);max-width:720px;margin:0 auto 34px}
+.actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn{border-radius:40px;padding:12px 26px;text-decoration:none;font-weight:700}
+.btn-primary{background:linear-gradient(180deg,var(--gold),#b88d2a);color:#000}
+.btn-outline{border:1px solid var(--gold);color:var(--gold);background:transparent;padding:11px 24px}
+
+/* Footer */
+footer{text-align:center;color:#9c9c9c;margin-top:36px}
+
+/* Responsive tweaks */
+@media (max-width:780px){
+  .info-panel{grid-template-columns:1fr;align-items:stretch}
+  .info-box + .info-box{border-left:none;padding-left:0}
+  .container{padding:34px}
+  /* On small screens, avoid vertical centering which can cut off top UI */
+  body{align-items:flex-start;padding-top:calc(env(safe-area-inset-top, 0px) + 20px)}
+  /* make the location button full-width and prominent on small devices */
+  .location-btn{width:100%;text-align:center}
+}
